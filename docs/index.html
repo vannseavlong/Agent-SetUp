@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Agent Setup</title>
+<link rel="icon" type="image/png" href="Me-logo-New.png">
+<meta name="description" content="A task board, risk-based delivery pipeline and parallel-agent rules you can drop into any workspace.">
+<style>
+:root{
+  --bg:#f7f7f5; --card:#fff; --ink:#171717; --ink2:#52525b; --ink3:#8a8a93; --line:#e4e4e0;
+  --brand:#2f5bea; --brand-ink:#fff; --soft:#eef2ff;
+  --t0:#16a34a; --t1:#2563eb; --t2:#d97706; --t3:#dc2626;
+  --t0s:#e8f7ee; --t1s:#e6eefc; --t2s:#fdf1de; --t3s:#fde8e8;
+  --code:#101114; --codeink:#e8e8ea;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0f12; --card:#16181d; --ink:#f2f2f3; --ink2:#a8a8b3; --ink3:#767683; --line:#262932;
+    --brand:#7c9bff; --brand-ink:#0e0f12; --soft:#1b2033;
+    --t0:#4ade80; --t1:#7aa7ff; --t2:#fbbf24; --t3:#f87171;
+    --t0s:#12261b; --t1s:#14203a; --t2s:#2a2111; --t3s:#2c1517;
+    --code:#0a0b0d; --codeink:#e8e8ea;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0f12; --card:#16181d; --ink:#f2f2f3; --ink2:#a8a8b3; --ink3:#767683; --line:#262932;
+  --brand:#7c9bff; --brand-ink:#0e0f12; --soft:#1b2033;
+  --t0:#4ade80; --t1:#7aa7ff; --t2:#fbbf24; --t3:#f87171;
+  --t0s:#12261b; --t1s:#14203a; --t2s:#2a2111; --t3s:#2c1517;
+  --code:#0a0b0d; --codeink:#e8e8ea;
+}
+/* Logo has black letters: give it a white tile only in dark mode */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .logo img,:root:not([data-theme="light"]) .author img{background:#fff;border:1px solid var(--line);padding:3px}
+}
+:root[data-theme="dark"] .logo img,:root[data-theme="dark"] .author img{background:#fff;border:1px solid var(--line);padding:3px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--brand)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.logo img,.author img{object-fit:contain;border-radius:10px}
+.logo img{width:36px;height:36px}
+.author{display:flex;align-items:center;gap:14px}
+.author img{width:56px;height:56px;border-radius:14px}
+.author p{margin:0;color:var(--ink2);font-size:14px}
+.author b{display:block;color:var(--ink);font-size:16px}
+nav{display:flex;gap:16px;margin-left:auto;font-size:14px;overflow-x:auto}
+nav a{color:var(--ink2);text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+.theme{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:72px 0 40px}
+.eyebrow{display:inline-block;background:var(--soft);color:var(--brand);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.03em;margin:16px 0 14px}
+.lead{font-size:19px;color:var(--ink2);max-width:680px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+section{padding:44px 0}
+section h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+section .sub{color:var(--ink2);margin:0 0 24px;max-width:680px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;color:var(--ink2);font-size:14.5px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;margin-bottom:10px}
+/* board */
+.board{display:grid;grid-template-columns:repeat(6,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:150px}
+.col h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3)}
+.task{border-radius:8px;padding:8px 9px;font-size:12.5px;margin-bottom:6px;border:1px solid var(--line);background:var(--bg)}
+.task b{display:block;font-weight:600}
+.tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;margin-right:4px}
+.tag.t0{background:var(--t0s);color:var(--t0)}.tag.t1{background:var(--t1s);color:var(--t1)}
+.tag.t2{background:var(--t2s);color:var(--t2)}.tag.t3{background:var(--t3s);color:var(--t3)}
+/* picker */
+.picker{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media(max-width:760px){.picker{grid-template-columns:1fr}}
+.sig{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;background:var(--card)}
+.sig input{margin-top:4px;accent-color:var(--brand)}
+.sig span small{display:block;color:var(--ink3);font-size:12.5px}
+.sig:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.result{position:sticky;top:76px;align-self:start}
+.tier{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.result .why{color:var(--ink2);font-size:14px;min-height:42px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;border:1px solid var(--line)}
+.pill.on{background:var(--soft);border-color:var(--brand);color:var(--brand)}
+.pill.off{color:var(--ink3);text-decoration:line-through}
+/* matrix */
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3);background:var(--bg)}
+td.c,th.c{text-align:center}
+.yes{color:var(--brand);font-weight:700}.no{color:var(--ink3)}
+.scroll{overflow-x:auto}
+tr.hl td{background:var(--soft)}
+/* install */
+pre{background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0}
+.copy{position:absolute;right:10px;top:10px;background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:4px 10px;font:12px system-ui;cursor:pointer}
+.codebox{position:relative}
+.steps{counter-reset:s;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:34px 1fr;gap:14px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700}
+.step h3{margin:4px 0 6px;font-size:17px}.step p{margin:0 0 10px;color:var(--ink2)}
+.rules{columns:2 300px;gap:20px;padding:0;margin:0;list-style:none}
+.rules li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules b{display:block}
+footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" style="color:inherit;text-decoration:none"><img src="Me-logo-New.png" alt="VANN Seavlong logo" width="36" height="36"><span>My Agent Setup</span></a>
+    <nav>
+      <a href="#flow">Flow</a><a href="#picker">Tier picker</a><a href="#gates">Gates</a><a href="#install">Install</a><a href="#rules">Rules</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Toggle theme">Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Task board · Risk tiers · Parallel agents</span>
+    <h1>Agents that deliver,<br>without stepping on each other.</h1>
+    <p class="lead">A task board, a risk-based delivery pipeline and traffic rules you drop into any workspace. Agents pick a task, rate its risk themselves, work in their own worktree, pass only the checks that matter, and leave a changelog entry.</p>
+    <div class="cta">
+      <a class="btn primary" href="#install">Install in 2 minutes</a>
+      <a class="btn" href="#picker">Try the tier picker</a>
+    </div>
+  </div>
+
+  <section id="flow">
+    <h2>One folder per stage</h2>
+    <p class="sub">A task is one file. Moving the file is changing its status. The tier decides which gates it passes on the way.</p>
+    <div class="board" aria-label="Example task board">
+      <div class="col"><h4>1 Backlog</h4><div class="task"><b>Web-search-insights</b>later wave</div></div>
+      <div class="col"><h4>2 Todo</h4><div class="task"><b>Web-promo-codes-list</b><span class="tag t3">T3</span>coupon logic</div><div class="task"><b>App-check-deeplink</b><span class="tag t0">T0</span>investigation</div></div>
+      <div class="col"><h4>3 In progress</h4><div class="task"><b>Web-journey-pages</b><span class="tag t2">T2</span>own worktree</div></div>
+      <div class="col"><h4>4 Testing</h4><div class="task"><b>Web-payment-link</b><span class="tag t3">T3</span>gates G2–G7</div></div>
+      <div class="col"><h4>5 Done</h4><div class="task"><b>Web-export-report</b><span class="tag t2">T2</span>merged, changelog</div></div>
+      <div class="col"><h4>6 Deploy</h4><div class="task"><b>API-coupon-ledger</b><span class="tag t3">T3</span>live</div></div>
+    </div>
+    <div class="grid g3" style="margin-top:18px">
+      <div class="card"><span class="num">1</span><h3>Plan</h3><p>The <b>task-planner</b> skill reads the design, requirements and code, finds gaps, and writes a plan plus scoped task files.</p></div>
+      <div class="card"><span class="num">2</span><h3>Deliver</h3><p>The <b>project-manager</b> skill claims the task, picks the tier, creates the worktree and runs the gates.</p></div>
+      <div class="card"><span class="num">3</span><h3>Close</h3><p>Merge, add one line to the root changelog, delete the worktree, move the file to Done.</p></div>
+    </div>
+  </section>
+
+  <section id="picker">
+    <h2>The agent picks the tier</h2>
+    <p class="sub">Tick what the task touches. The highest signal wins. This is the same rule the agent applies to the plan and again to the real diff.</p>
+    <div class="picker">
+      <div id="signals">
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>Payment, refund, price or coupon math</b><small>Money rules</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>Login, token or permissions</b><small>Identity</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>Personal data or exporting it</b><small>Phone, address, email</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>Data migration, release or deploy files</b><small>Hard to undo</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>A field or event another team depends on</b><small>Shared contract</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="2"><span><b>New screen, route or feature</b><small>New behaviour</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="2"><span><b>New API call, or edits a shared component / client</b><small>Blast radius</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="2"><span><b>Over 5 files, ~300 lines, or two repos</b><small>Size</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="1"><span><b>Any other code change</b><small>Small fix or tweak</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="0"><span><b>Only docs, comments, copy or assets</b><small>No logic</small></span></label>
+      </div>
+      <div class="card result" aria-live="polite">
+        <div class="tier" id="tier" style="color:var(--ink3)">–</div>
+        <p class="why" id="why">Pick at least one signal.</p>
+        <div id="gatePills"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gates">
+    <h2>Eleven gates, used only when they pay off</h2>
+    <p class="sub">The validator for review and security is never the agent that wrote the code.</p>
+    <div class="scroll">
+    <table>
+      <thead><tr><th>#</th><th>Gate</th><th>Who</th><th class="c">T0</th><th class="c">T1</th><th class="c">T2</th><th class="c">T3</th></tr></thead>
+      <tbody>
+        <tr><td>G1</td><td>Scope check: diff stays inside <code>Touches</code></td><td>Agent</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G2</td><td>Static checks: format, lint, typecheck</td><td>Agent runs it</td><td class="c no">–</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G3</td><td>Tests</td><td>Agent runs it</td><td class="c no">–</td><td class="c">existing</td><td class="c yes">+ new</td><td class="c yes">+ edge</td></tr>
+        <tr><td>G4</td><td>Run it, compare with the design</td><td>Agent</td><td class="c no">–</td><td class="c">quick</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G5</td><td>Code review: correctness, quality, best practice</td><td>Fresh review agent</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✔</td><td class="c yes">strict</td></tr>
+        <tr><td>G6</td><td>Security review</td><td>Security skill</td><td class="c no">–</td><td class="c no">–</td><td class="c">if risky</td><td class="c yes">✔</td></tr>
+        <tr><td>G7</td><td>Docs sync</td><td>Agent</td><td class="c">if docs</td><td class="c">if contract</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G8</td><td>Commit and PR message</td><td>Agent</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G9</td><td>Human review</td><td>You</td><td class="c no">–</td><td class="c no">–</td><td class="c">optional</td><td class="c yes">✔</td></tr>
+        <tr><td>G10</td><td>Release plan and rollback</td><td>Agent drafts, you approve</td><td class="c no">–</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✔</td></tr>
+        <tr><td>G11</td><td>Changelog entry at the root</td><td>Agent</td><td class="c no">–</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>Install</h2>
+    <p class="sub">The installer never overwrites a file, so it is safe to re-run. Use <code>--dry-run</code> first on a folder that already has content.</p>
+    <div class="steps">
+      <div class="step"><div>
+        <h3>Run the installer</h3>
+        <div class="codebox"><button class="copy" type="button" data-copy="install-cmd">Copy</button>
+<pre id="install-cmd">git clone git@github.com:vannseavlong/Agent-SetUp.git ~/Agent-SetUp
+cd ~/Agent-SetUp
+./install.sh ~/work/my-workspace \
+  --prefixes "Web,App,API" \
+  --owner "Your Name" \
+  --git</pre></div>
+      </div></div>
+      <div class="step"><div>
+        <h3>Tell it about your project</h3>
+        <p>Write each repo's layout and commands in <code>CLAUDE.md</code>, list the sub-repos in <code>.gitignore</code>, and add always-high-risk paths under <em>Project signals</em> in <code>Tasks/PIPELINE.md</code>.</p>
+      </div></div>
+      <div class="step"><div>
+        <h3>Or let the agent do it</h3>
+        <p>Copy <code>skills/agent-setup</code> into <code>~/.claude/skills/</code> and say:</p>
+        <div class="codebox"><button class="copy" type="button" data-copy="ask1">Copy</button><pre id="ask1">Set up the agent workflow in ~/work/my-workspace.</pre></div>
+      </div></div>
+      <div class="step"><div>
+        <h3>Start working</h3>
+        <div class="codebox"><button class="copy" type="button" data-copy="ask2">Copy</button><pre id="ask2">Plan "customer referral screen" with the task-planner skill.
+Pick up Web-referral-list and deliver it.</pre></div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>Rules that keep parallel agents apart</h2>
+    <ul class="rules">
+      <li><b>One agent, one task, one worktree</b>Claim the task file before editing code.</li>
+      <li><b>Stay in your lane</b>Edit only your worktree and the paths in <code>Touches</code>.</li>
+      <li><b>Talk through the inbox</b>One small note per message in <code>Tasks/_inbox/&lt;task&gt;/</code>, so nothing conflicts.</li>
+      <li><b>No blunt git in shared places</b>No <code>git add -A</code>, <code>stash</code> or <code>reset --hard</code>.</li>
+      <li><b>Fresh eyes review</b>The agent that wrote it does not validate it.</li>
+      <li><b>Never claim an unrun check</b>Skipped gates get a written reason.</li>
+      <li><b>One fact, one home</b>Update the owning doc and link, never copy.</li>
+      <li><b>Memory holds pointers</b>Status and dates live in <code>Tasks/</code> and <code>Docs/</code>.</li>
+    </ul>
+  </section>
+</main>
+
+<footer><div class="wrap author"><img src="Me-logo-New.png" alt="VANN Seavlong logo" width="56" height="56"><p><b>VANN Seavlong</b><a href="https://github.com/vannseavlong">github.com/vannseavlong</a> · MIT License · extracted from a multi-repo product workspace · see the README for the full option list.</p></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var s=localStorage.getItem('theme'); if(s) root.setAttribute('data-theme',s);}catch(e){}
+  document.getElementById('theme').addEventListener('click',function(){
+    var dark = root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var next = dark?'light':'dark';
+    root.setAttribute('data-theme',next);
+    try{localStorage.setItem('theme',next);}catch(e){}
+  });
+
+  var gates={
+    0:['G1','G8','G7*'],
+    1:['G1','G2','G3','G4','G8','G11','G7*'],
+    2:['G1','G2','G3','G4','G5','G7','G8','G11','G6*'],
+    3:['G1','G2','G3','G4','G5','G6','G7','G8','G9','G10','G11']
+  };
+  var all=['G1','G2','G3','G4','G5','G6','G7','G8','G9','G10','G11'];
+  var why={
+    0:'Docs, comments or copy only. Scope check and a clean message are enough.',
+    1:'A small code change. Lint, existing tests, a quick run and a changelog line.',
+    2:'New behaviour or shared code. Adds new tests, a full run, a review by a fresh agent and docs sync.',
+    3:'Money, identity, personal data, migration, release or a shared contract. Everything, including security review, your PR review and a release plan.'
+  };
+  var colors={0:'var(--t0)',1:'var(--t1)',2:'var(--t2)',3:'var(--t3)'};
+  var boxes=[].slice.call(document.querySelectorAll('#signals input'));
+  function update(){
+    var picked=boxes.filter(function(b){return b.checked}).map(function(b){return +b.dataset.t});
+    var tier=document.getElementById('tier'), w=document.getElementById('why'), p=document.getElementById('gatePills');
+    if(!picked.length){tier.textContent='–';tier.style.color='var(--ink3)';w.textContent='Pick at least one signal.';p.innerHTML='';return;}
+    var t=Math.max.apply(null,picked);
+    tier.textContent='T'+t; tier.style.color=colors[t]; w.textContent=why[t];
+    var on=gates[t]; p.innerHTML='';
+    all.forEach(function(g){
+      var el=document.createElement('span');
+      var maybe=on.indexOf(g+'*')>-1;
+      var yes=on.indexOf(g)>-1;
+      el.className='pill '+(yes||maybe?'on':'off');
+      el.textContent=g+(maybe?' (if relevant)':'');
+      p.appendChild(el);
+    });
+  }
+  boxes.forEach(function(b){b.addEventListener('change',update)});
+
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){
+    btn.addEventListener('click',function(){
+      var el=document.getElementById(btn.dataset.copy);
+      var text=el.innerText;
+      var done=function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy'},1500)};
+      if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,function(){})}
+    });
+  });
+})();
+</script>
+</body>
+</html>
