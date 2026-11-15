@@ -8,7 +8,7 @@ One file per task, moved between folders as it progresses. The folder is the sta
 | `2-todo/` | Decided, ready to start | Scope and owner agreed |
 | `3-in-progress/` | Being built in a worktree | Worktree + branch created |
 | `4-testing/` | Built; checks and QA running | PR open or merged to the integration branch |
-| `5-done/` | Merged to `main`, changelog written, worktree deleted | Tested and merged |
+| `5-done/` | Merged to `{{MAIN_BRANCH}}`, changelog written, worktree deleted | Tested and merged |
 | `6-deploy/` | Released | Live in production |
 
 ## Planning
@@ -19,24 +19,24 @@ One file per task, moved between folders as it progresses. The folder is the sta
 
 ## Worktree rules
 - The repo's main folder is the **final** checkout. Never delete it.
-- One task = one worktree = one branch, as a sibling folder: `{{WORKSPACE}}/<repo>-<short-name>/`, branch `feat/<short-name>`.
+- One task = one worktree = one branch: `{{WORKTREE_PATH}}`, branch `<type>/<short-name>` (`feat/`, `fix/`, `chore/`).
 - When merged: delete the worktree (`git worktree remove <path>`), delete the branch, move the task file to `5-done/`. Uncommitted work is never removed without asking.
-- The root repo (local only, no remote) tracks `Tasks/`, `Docs/`, `CLAUDE.md`, `AGENTS.md`, `CHANGELOG.md`. Add each new worktree folder to the root `.gitignore`, and commit at the end of a session or when a task changes stage.
+- {{ROOT_REPO_NOTE}} Commit the task files at the end of a session or when a task changes stage.
 - Before starting, list live worktrees: `git -C <repo> worktree list`. Two tasks must not touch the same files; note overlaps in the task file.
 
 ## Changelog (one file at the root: `CHANGELOG.md`)
-Tasks live at the root, so the changelog does too. **Do not add a `CHANGELOG.md` inside any sub-repo.** On each merge to `main`, add one entry at the top, tagged with the project:
+Tasks live at the root, so the changelog does too. In a multi-repo workspace, **do not add a `CHANGELOG.md` inside any sub-repo**. On each merge to `{{MAIN_BRANCH}}`, add one entry at the top, tagged with the project:
 
 ```
-## 2026-01-20 · [Web] feat(export): acquisition Excel report
+## <YYYY-MM-DD> · [<Prefix>] feat(search): filter results by date
 - Owner: <name>
-- Task: Tasks/5-done/Web-acquisition-export.md
-- Branch/PR: feat/acquisition-export · #123
+- Task: Tasks/5-done/<Prefix>-search-date-filter.md
+- Branch/PR: feat/search-date-filter · #<PR>
 - What changed: <1-3 bullets, user-visible>
-- Needs: <backend / config / migration, or "none">
+- Needs: <another team / config / migration, or "none">
 ```
 
-Tags: {{PREFIX_TAGS}}, plus `[Cross]` for work across repos.
+Tags: {{PREFIX_TAGS}}, plus `[Cross]` for work that spans projects.
 
 ## Working in parallel (one agent, one task)
 
@@ -54,7 +54,7 @@ Tags: {{PREFIX_TAGS}}, plus `[Cross]` for work across repos.
 `Tasks/_inbox/<to-task>/<YYYY-MM-DD>-from-<task>-<topic>.md`
 
 ```
-From: Web-checkout   To: Web-export   Date: 2026-01-16
+From: <Prefix>-checkout   To: <Prefix>-export   Date: <YYYY-MM-DD>
 Type: heads-up | question | blocker | done
 Message: <2-5 lines: what you need or changed, and which files>
 Needs reply: yes/no
