@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Agent Setup</title>
 <link rel="icon" type="image/png" href="Me-logo-New.png">
-<meta name="description" content="A task board, risk-based delivery pipeline and parallel-agent rules you can drop into any workspace.">
+<meta name="description" content="A task board, risk-based delivery pipeline and parallel-agent rules you can drop into any project: one repo or a folder of repos.">
 <style>
 :root{
   --bg:#f7f7f5; --card:#fff; --ink:#171717; --ink2:#52525b; --ink3:#8a8a93; --line:#e4e4e0;
@@ -129,7 +129,7 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid
   <div class="hero">
     <span class="eyebrow">Task board · Risk tiers · Parallel agents</span>
     <h1>Agents that deliver,<br>without stepping on each other.</h1>
-    <p class="lead">A task board, a risk-based delivery pipeline and traffic rules you drop into any workspace. Agents pick a task, rate its risk themselves, work in their own worktree, pass only the checks that matter, and leave a changelog entry.</p>
+    <p class="lead">A task board, a risk-based delivery pipeline and traffic rules you drop into any project: one repo or a folder of repos, any stack. Agents pick a task, rate its risk themselves, work in their own worktree, pass only the checks that matter, and leave a changelog entry.</p>
     <div class="cta">
       <a class="btn primary" href="#install">Install in 2 minutes</a>
       <a class="btn" href="#picker">Try the tier picker</a>
@@ -140,12 +140,12 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid
     <h2>One folder per stage</h2>
     <p class="sub">A task is one file. Moving the file is changing its status. The tier decides which gates it passes on the way.</p>
     <div class="board" aria-label="Example task board">
-      <div class="col"><h4>1 Backlog</h4><div class="task"><b>Web-search-insights</b>later wave</div></div>
-      <div class="col"><h4>2 Todo</h4><div class="task"><b>Web-promo-codes-list</b><span class="tag t3">T3</span>coupon logic</div><div class="task"><b>App-check-deeplink</b><span class="tag t0">T0</span>investigation</div></div>
-      <div class="col"><h4>3 In progress</h4><div class="task"><b>Web-journey-pages</b><span class="tag t2">T2</span>own worktree</div></div>
-      <div class="col"><h4>4 Testing</h4><div class="task"><b>Web-payment-link</b><span class="tag t3">T3</span>gates G2–G7</div></div>
-      <div class="col"><h4>5 Done</h4><div class="task"><b>Web-export-report</b><span class="tag t2">T2</span>merged, changelog</div></div>
-      <div class="col"><h4>6 Deploy</h4><div class="task"><b>API-coupon-ledger</b><span class="tag t3">T3</span>live</div></div>
+      <div class="col"><h4>1 Backlog</h4><div class="task"><b>web-dark-mode</b>later wave</div></div>
+      <div class="col"><h4>2 Todo</h4><div class="task"><b>api-billing-webhook</b><span class="tag t3">T3</span>payment events</div><div class="task"><b>docs-setup-guide</b><span class="tag t0">T0</span>docs only</div></div>
+      <div class="col"><h4>3 In progress</h4><div class="task"><b>web-search-filters</b><span class="tag t2">T2</span>own worktree</div></div>
+      <div class="col"><h4>4 Testing</h4><div class="task"><b>api-token-refresh</b><span class="tag t3">T3</span>gates G2–G7</div></div>
+      <div class="col"><h4>5 Done</h4><div class="task"><b>api-orders-csv</b><span class="tag t2">T2</span>merged, changelog</div></div>
+      <div class="col"><h4>6 Deploy</h4><div class="task"><b>api-orders-migration</b><span class="tag t3">T3</span>live</div></div>
     </div>
     <div class="grid g3" style="margin-top:18px">
       <div class="card"><span class="num">1</span><h3>Plan</h3><p>The <b>task-planner</b> skill reads the design, requirements and code, finds gaps, and writes a plan plus scoped task files.</p></div>
@@ -162,10 +162,10 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid
         <label class="sig"><input type="checkbox" data-t="3"><span><b>Payment, refund, price or coupon math</b><small>Money rules</small></span></label>
         <label class="sig"><input type="checkbox" data-t="3"><span><b>Login, token or permissions</b><small>Identity</small></span></label>
         <label class="sig"><input type="checkbox" data-t="3"><span><b>Personal data or exporting it</b><small>Phone, address, email</small></span></label>
-        <label class="sig"><input type="checkbox" data-t="3"><span><b>Data migration, release or deploy files</b><small>Hard to undo</small></span></label>
-        <label class="sig"><input type="checkbox" data-t="3"><span><b>A field or event another team depends on</b><small>Shared contract</small></span></label>
-        <label class="sig"><input type="checkbox" data-t="2"><span><b>New screen, route or feature</b><small>New behaviour</small></span></label>
-        <label class="sig"><input type="checkbox" data-t="2"><span><b>New API call, or edits a shared component / client</b><small>Blast radius</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>Data migration, release, deploy or infra files</b><small>Hard to undo</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="3"><span><b>An interface another team depends on</b><small>Shared contract</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="2"><span><b>New screen, endpoint, command or feature</b><small>New behaviour</small></span></label>
+        <label class="sig"><input type="checkbox" data-t="2"><span><b>New external call or dependency, or edits a shared module</b><small>Blast radius</small></span></label>
         <label class="sig"><input type="checkbox" data-t="2"><span><b>Over 5 files, ~300 lines, or two repos</b><small>Size</small></span></label>
         <label class="sig"><input type="checkbox" data-t="1"><span><b>Any other code change</b><small>Small fix or tweak</small></span></label>
         <label class="sig"><input type="checkbox" data-t="0"><span><b>Only docs, comments, copy or assets</b><small>No logic</small></span></label>
@@ -188,9 +188,9 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid
         <tr><td>G1</td><td>Scope check: diff stays inside <code>Touches</code></td><td>Agent</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
         <tr><td>G2</td><td>Static checks: format, lint, typecheck</td><td>Agent runs it</td><td class="c no">–</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
         <tr><td>G3</td><td>Tests</td><td>Agent runs it</td><td class="c no">–</td><td class="c">existing</td><td class="c yes">+ new</td><td class="c yes">+ edge</td></tr>
-        <tr><td>G4</td><td>Run it, compare with the design</td><td>Agent</td><td class="c no">–</td><td class="c">quick</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
+        <tr><td>G4</td><td>Run it: check the acceptance criteria (and design, if any)</td><td>Agent</td><td class="c no">–</td><td class="c">quick</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
         <tr><td>G5</td><td>Code review: correctness, quality, best practice</td><td>Fresh review agent</td><td class="c no">–</td><td class="c no">–</td><td class="c yes">✔</td><td class="c yes">strict</td></tr>
-        <tr><td>G6</td><td>Security review</td><td>Security skill</td><td class="c no">–</td><td class="c no">–</td><td class="c">if risky</td><td class="c yes">✔</td></tr>
+        <tr><td>G6</td><td>Security review</td><td>Fresh agent / security skill</td><td class="c no">–</td><td class="c no">–</td><td class="c">if risky</td><td class="c yes">✔</td></tr>
         <tr><td>G7</td><td>Docs sync</td><td>Agent</td><td class="c">if docs</td><td class="c">if contract</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
         <tr><td>G8</td><td>Commit and PR message</td><td>Agent</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td><td class="c yes">✔</td></tr>
         <tr><td>G9</td><td>Human review</td><td>You</td><td class="c no">–</td><td class="c no">–</td><td class="c">optional</td><td class="c yes">✔</td></tr>
@@ -208,26 +208,24 @@ footer{padding:36px 0 60px;color:var(--ink3);font-size:14px;border-top:1px solid
       <div class="step"><div>
         <h3>Run the installer</h3>
         <div class="codebox"><button class="copy" type="button" data-copy="install-cmd">Copy</button>
-<pre id="install-cmd">git clone git@github.com:vannseavlong/Agent-SetUp.git ~/Agent-SetUp
-cd ~/Agent-SetUp
-./install.sh ~/work/my-workspace \
-  --prefixes "Web,App,API" \
-  --owner "Your Name" \
-  --git</pre></div>
+<pre id="install-cmd">git clone https://github.com/vannseavlong/Agent-SetUp.git ~/Agent-SetUp
+~/Agent-SetUp/install.sh ~/code/my-project --dry-run
+~/Agent-SetUp/install.sh ~/code/my-project</pre></div>
+        <p>It detects whether the target is one repo or a folder of repos, the prefixes, the main branch and the owner. Add <code>--readonly &lt;dir&gt;</code> for another team's repo that agents may read but never change.</p>
       </div></div>
       <div class="step"><div>
         <h3>Tell it about your project</h3>
-        <p>Write each repo's layout and commands in <code>CLAUDE.md</code>, list the sub-repos in <code>.gitignore</code>, and add always-high-risk paths under <em>Project signals</em> in <code>Tasks/PIPELINE.md</code>.</p>
+        <p>Fill in each repo's layout and commands in <code>CLAUDE.md</code>, and add always-high-risk paths under <em>Project signals</em> in <code>Tasks/PIPELINE.md</code>.</p>
       </div></div>
       <div class="step"><div>
         <h3>Or let the agent do it</h3>
         <p>Copy <code>skills/agent-setup</code> into <code>~/.claude/skills/</code> and say:</p>
-        <div class="codebox"><button class="copy" type="button" data-copy="ask1">Copy</button><pre id="ask1">Set up the agent workflow in ~/work/my-workspace.</pre></div>
+        <div class="codebox"><button class="copy" type="button" data-copy="ask1">Copy</button><pre id="ask1">Set up the agent workflow in ~/code/my-project.</pre></div>
       </div></div>
       <div class="step"><div>
         <h3>Start working</h3>
-        <div class="codebox"><button class="copy" type="button" data-copy="ask2">Copy</button><pre id="ask2">Plan "customer referral screen" with the task-planner skill.
-Pick up Web-referral-list and deliver it.</pre></div>
+        <div class="codebox"><button class="copy" type="button" data-copy="ask2">Copy</button><pre id="ask2">Plan "export orders as CSV" with the task-planner skill.
+Pick up api-orders-csv and deliver it.</pre></div>
       </div></div>
     </div>
   </section>
@@ -247,7 +245,7 @@ Pick up Web-referral-list and deliver it.</pre></div>
   </section>
 </main>
 
-<footer><div class="wrap author"><img src="Me-logo-New.png" alt="VANN Seavlong logo" width="56" height="56"><p><b>VANN Seavlong</b><a href="https://github.com/vannseavlong">github.com/vannseavlong</a> · MIT License · extracted from a multi-repo product workspace · see the README for the full option list.</p></div></footer>
+<footer><div class="wrap author"><img src="Me-logo-New.png" alt="VANN Seavlong logo" width="56" height="56"><p><b>VANN Seavlong</b><a href="https://github.com/vannseavlong">github.com/vannseavlong</a> · MIT License · works with any stack · see the README for the full option list.</p></div></footer>
 
 <script>
 (function(){
@@ -271,7 +269,7 @@ Pick up Web-referral-list and deliver it.</pre></div>
     0:'Docs, comments or copy only. Scope check and a clean message are enough.',
     1:'A small code change. Lint, existing tests, a quick run and a changelog line.',
     2:'New behaviour or shared code. Adds new tests, a full run, a review by a fresh agent and docs sync.',
-    3:'Money, identity, personal data, migration, release or a shared contract. Everything, including security review, your PR review and a release plan.'
+    3:'Money, identity, personal data, migration, release or a shared interface. Everything, including security review, your PR review and a release plan.'
   };
   var colors={0:'var(--t0)',1:'var(--t1)',2:'var(--t2)',3:'var(--t3)'};
   var boxes=[].slice.call(document.querySelectorAll('#signals input'));
