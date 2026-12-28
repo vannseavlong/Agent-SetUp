@@ -1,6 +1,6 @@
 ---
 name: task-planner
-description: Turn a feature idea, design or requirement into a finalized plan and scoped task files. Use before building anything new or unclear: reviews the UI, reads the requirements and docs, maps the flow, finds gaps, then breaks the work into tasks with scope, dependencies and an automatic tier. Writes to Tasks/_plans and Tasks/2-todo.
+description: Turn a feature idea, design or requirement into a finalized plan and scoped task files. Use before building anything new or unclear - reviews the UI, reads the requirements and docs, maps the flow, finds gaps, then breaks the work into tasks with scope, dependencies and an automatic tier. Writes to Tasks/_plans and Tasks/2-todo.
 ---
 
 # Task planner
