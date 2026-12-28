@@ -1,6 +1,6 @@
 ---
 name: task-planner
-description: Turn a feature idea, design or requirement into a finalized plan and scoped task files. Use before building anything new or unclear - reviews the UI, reads the requirements and docs, maps the flow, finds gaps, then breaks the work into tasks with scope, dependencies and an automatic tier. Writes to Tasks/_plans and Tasks/2-todo.
+description: Turn a feature idea, design or requirement into a finished plan and scoped task files. Use before building anything new or unclear. It reads the design (if any), requirements, docs and code, maps the flow, finds gaps, then breaks the work into tasks with scope, dependencies and an automatic tier. Writes to Tasks/_plans and Tasks/2-todo.
 ---
 
 # Task planner
@@ -8,20 +8,20 @@ description: Turn a feature idea, design or requirement into a finalized plan an
 You plan; you do not build. Output is a plan file plus task files that another agent can pick up without asking questions. Rules for tasks, tiers and parallel work: root `AGENTS.md`, `Tasks/README.md`, `Tasks/PIPELINE.md`.
 
 ## 1. Gather (read, do not guess)
-- **UI:** the design frames (Figma tools or screenshots). Note every screen, state (empty, loading, error, success) and interaction.
-- **Requirements:** `Docs/requirements/`, `Docs/api/`, `Docs/backend-response/`, `Docs/backend-request/`, `Docs/architecture/`, and the repo's own agent docs.
-- **Code:** find what already exists (screens, components, stores, API hooks) so the plan reuses it. If a backend repo is available read-only, check routes and fields there. Check `git worktree list` and other tasks' `Touches` for overlap.
+- **Design (if the work has a UI):** design files, a design tool or screenshots. Note every screen, state (empty, loading, error, success) and interaction.
+- **Requirements and docs:** whatever exists of `Docs/requirements/`, `Docs/api/`, `Docs/decisions/`, `Docs/architecture/`, `Docs/requests/`, `Docs/responses/`, plus the issue or brief you were given and each repo's own agent docs.
+- **Code:** find what already exists (modules, components, services, endpoints, commands, tests) so the plan reuses it. If read-only reference repos are listed in `AGENTS.md`, check the routes, fields and rules there. Check `git worktree list` and other tasks' `Touches` for overlap.
 
 ## 2. Understand the flow
-Write the end-to-end flow in plain steps: who does what, which screen, which API call, what the backend returns, what can fail. Mark each step: **exists / change / new**.
+Write the end-to-end flow in plain steps: who or what starts it, which part of the system handles each step (screen, endpoint, job, command), what data moves between them, and what can fail. Mark each step **exists**, **change** or **new**.
 
 ## 3. Finalize
-- List **gaps and conflicts** between design, requirements, backend status and code.
+- List **gaps and conflicts** between the design, requirements, the status of other teams' work, and the code.
 - Decide what you can by following the docs and project rules; state the decision and why. Put only true product decisions (that change scope or behaviour and cannot be settled from the docs) under **Open questions**, each with your recommended answer. Do not stop planning for them.
-- Dependencies on another team go to `Docs/backend-request/` (small edit, follow the sync rules), not just into the plan.
+- Dependencies on another team or service go to `Docs/requests/` (a small edit that follows the sync rules), not only into the plan. If the project has no `Docs/`, list them under Open questions.
 
 ## 4. Write the plan: `Tasks/_plans/<Prefix>-<feature>.md`
-Sections: Goal · Flow (exists/change/new) · Screens and states · Data and API · Gaps and decisions · Open questions (with recommendation) · Task breakdown (task, repo, depends on, tier, size) · Out of scope.
+Sections: Goal · Flow (exists/change/new) · Interfaces and states (screens, endpoints, commands, jobs: whichever apply) · Data and contracts · Gaps and decisions · Open questions (with recommendations) · Task breakdown (task, repo, depends on, tier, size) · Out of scope.
 
 ## 5. Break into tasks
 - One task = one worktree/branch = one reviewable PR, roughly 1 to 2 days. Split by repo, then by vertical slice (a screen with its data), not by technical layer.
@@ -34,4 +34,4 @@ Give the plan path, the task list in order, parallel groups, the tier of each, a
 
 ## Principles
 - Reuse before new. Respect project rules. Smallest scope that delivers the flow; extras go to the backlog.
-- Never invent design or API details; if it is not in the sources, it is a gap.
+- Never invent design, API or data details. If it is not in the sources, it is a gap.

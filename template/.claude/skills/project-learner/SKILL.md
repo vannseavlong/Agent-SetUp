@@ -57,4 +57,4 @@ Give the profile path and the page link, the project in three sentences, the top
 ## Principles
 - Describe the project that exists, not the one its framework's docs recommend.
 - Never open `.env` files, keys or credentials. Variable names from `.env.example` are enough.
-- A read-only backend repo is evidence: never write a profile inside it. Its profile goes in the workspace's `Docs/architecture/`.
+- A read-only reference repo is evidence: never write a profile inside it. Its profile goes in the root `Docs/architecture/`.

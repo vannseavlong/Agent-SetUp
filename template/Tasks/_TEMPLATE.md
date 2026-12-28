@@ -4,10 +4,10 @@
 - **Owner:** {{OWNER}}
 - **Tier:** T0 | T1 | T2 | T3 · <signals> (auto picker, see `PIPELINE.md`)
 - **Claimed by:** none
-- **Worktree:** `{{WORKSPACE}}/<repo>-<short-name>/` · **Branch:** `feat/<short-name>`
+- **Worktree:** `{{WORKTREE_PATH}}` · **Branch:** `<type>/<short-name>`
 - **Started / updated:** <date> / <date>
 - **Docs:** <links>
-- **Depends on:** <request item, other task, or none>
+- **Depends on:** <other task, request item, or none>
 - **Touches:** <main files/areas, to spot overlap with other worktrees>
 
 ## Goal
@@ -18,7 +18,7 @@
 - [ ] G5 code review  - [ ] G6 security  - [ ] G7 docs sync
 - [ ] G8 PR message  - [ ] G9 human review  - [ ] G10 release plan  - [ ] G11 changelog
 
-## Done when
+## Done when (acceptance checks)
 - [ ] <check>
 - [ ] Root `CHANGELOG.md` entry added
 - [ ] Worktree and branch removed after merge

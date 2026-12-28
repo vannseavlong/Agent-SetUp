@@ -6,10 +6,10 @@ Not every task needs every check. A task gets a **tier** by risk; the tier lists
 
 | Tier | For | Examples |
 |---|---|---|
-| **T0 Trivial** | No behaviour change, easy to undo | Docs, copy, comment, typo, translation text, config text |
-| **T1 Standard** | Small change, one repo, low blast radius | UI tweak, small bug, one screen, adding a field |
-| **T2 Significant** | New feature or touches shared code, API or tracking | New page, API integration, refactor across files |
-| **T3 Critical** | Money, identity, data, release | Payment/refund logic, auth, data migration, contract with another team, store/hosting release, security |
+| **T0 Trivial** | No behaviour change, easy to undo | Docs, comments, typos, copy or translation text |
+| **T1 Standard** | Small change, one repo, low blast radius | Small bug fix, UI tweak, one endpoint or command, adding a field |
+| **T2 Significant** | New feature, or touches shared code, interfaces or tracking | New screen or endpoint, integration with a service, refactor across files |
+| **T3 Critical** | Money, identity, data, release | Payment logic, auth, data migration, a contract another team relies on, production or app-store release, security |
 
 ## Auto tier picker (the agent decides; it does not ask the developer)
 
@@ -17,12 +17,14 @@ Run when a task is created and again before it moves to `4-testing/`. Take the *
 
 | Tier | Signals (any one is enough) |
 |---|---|
-| **T3** | Touches payment, refund, credit, coupon or price math; login, token, permissions; personal data or export of it; DB/data migration; release/deploy files; fields or events another team depends on; secrets or security settings |
-| **T2** | New screen, route or feature; new API call or endpoint; edits a shared component, store, API client or base class; refactor over 5 files or about 300 changed lines; spans 2 or more repos; needs a backend change |
+| **T3** | Touches payment, refund, credit, coupon or price math; login, tokens or permissions; personal data or exporting it; a database or data migration; release, deploy or infrastructure files; fields, events or interfaces another team depends on; secrets or security settings |
+| **T2** | New screen, route, endpoint, command or feature; a new call to an external service; edits a shared module (component, library, client, base class, config); a new dependency; a refactor over 5 files or about 300 changed lines; spans 2 or more repos; needs a change from another team |
 | **T1** | Any other code change |
-| **T0** | Only `.md`, comments, copy/translation text or static assets, with no logic |
+| **T0** | Only `.md`, comments, copy or translation text, or static assets, with no logic |
 
-**Project signals (edit for your project):** add paths or keywords that always mean T3 here, e.g. `firebase.json`, `deploy.sh`, `schema.prisma`.
+**Project signals (edit for your project):** paths or keywords that always mean T3 here. Examples: `Dockerfile`, `.github/workflows/`, `terraform/`, `migrations/`, `schema.prisma`, `deploy.sh`, `auth/`, `billing/`.
+
+- <add your paths here>
 
 Before planning is finished the signals come from the plan's scope; before testing they come from the real `git diff --stat` and file paths. If the diff shows a higher tier than planned, re-tier up, add the gates, and note it. Never re-tier down just to skip gates.
 
@@ -33,10 +35,10 @@ Before planning is finished the signals come from the plan's scope; before testi
 | G1 | **Scope check**: diff only touches the task's `Touches`; no unrelated edits | Agent | ✔ | ✔ | ✔ | ✔ |
 | G2 | **Static checks**: format, lint, typecheck as the repo defines | Agent (run the command) | – | ✔ | ✔ | ✔ |
 | G3 | **Tests**: existing pass; new logic has tests | Agent (run) | – | existing | ✔ new | ✔ new + edge cases |
-| G4 | **Run it**: see the change work, compare with the design | Agent (run / browser) | – | quick | ✔ | ✔ |
+| G4 | **Run it**: see the change work against the acceptance checks (and the design, if there is one) | Agent (run, browser or CLI) | – | quick | ✔ | ✔ |
 | G5 | **Code review**: correctness, quality, best practice, reuse | Separate review agent | – | – | ✔ | ✔ strict |
-| G6 | **Security review** | Security-review skill | – | – | if auth/data/input | ✔ |
-| G7 | **Docs sync**: contract / architecture / requests updated | Agent | if docs changed | if contract touched | ✔ | ✔ |
+| G6 | **Security review** | Separate agent or security-review skill | – | – | if auth/data/input | ✔ |
+| G7 | **Docs sync**: contracts, architecture, decisions and requests updated | Agent | if docs changed | if contract touched | ✔ | ✔ |
 | G8 | **PR message / commit** passes the format below | Agent | ✔ | ✔ | ✔ | ✔ |
 | G9 | **Human review** of the PR | User | – | – | optional | ✔ |
 | G10 | **Release plan**: rollback, flags, dependencies, who monitors | Agent drafts, user approves | – | – | – | ✔ |

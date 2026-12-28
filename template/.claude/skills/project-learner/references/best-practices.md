@@ -1,7 +1,7 @@
 # Checking best practices
 
 ## How to judge
-1. **Look for the project's answer first.** A choice that differs from the usual one may be deliberate. Check docs, comments and `git log` before calling it a gap.
+1. **Look for the project's answer first.** A choice that differs from the usual one may be deliberate. Check `Docs/decisions/`, comments and `git log` before calling it a gap.
 2. **A gap needs evidence and a consequence.** "No tests" is weak. "`src/payments/` has no tests and changed 14 times this quarter" can be acted on. If you cannot name what could go wrong, leave it out.
 3. **Match advice to the installed version.** Framework guidance changes between major versions. Check the official docs for that version before you recommend a pattern; if you cannot, mark it (inferred).
 4. **Match advice to the size of the project.** Do not recommend layers, services or tools for a problem it does not have.

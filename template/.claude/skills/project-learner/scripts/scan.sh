@@ -14,7 +14,7 @@ FILES="$(mktemp)"; trap 'rm -f "$FILES"' EXIT
 if [ "$IS_GIT" = 1 ]; then
   git -c core.quotePath=false ls-files --cached --others --exclude-standard
 else
-  find . -type d \( -name node_modules -o -name .git -o -name .venv -o -name Pods \) -prune -o -type f -print | sed 's|^\./||'
+  find . -type d \( -name node_modules -o -name .git -o -name .venv -o -name Pods -o -name .worktrees \) -prune -o -type f -print | sed 's|^\./||'
 fi | grep -Ev "$SKIP" | sort -u > "$FILES"
 
 section() { printf '\n## %s\n' "$1"; }
@@ -31,7 +31,7 @@ echo "Files: $(wc -l < "$FILES" | tr -d ' ')"
 [ "$IS_GIT" = 1 ] && echo "Commit: $(git rev-parse --short HEAD 2>/dev/null || echo none) on $(git branch --show-current)"
 
 section "Nested repos (profile each separately)"
-NESTED="$(find . -mindepth 2 -maxdepth 3 -name .git -not -path '*/node_modules/*' 2>/dev/null | sed 's|^\./||; s|/\.git$||' | sort)"
+NESTED="$(find . -mindepth 2 -maxdepth 3 -name .git -not -path '*/node_modules/*' -not -path './.worktrees/*' 2>/dev/null | sed 's|^\./||; s|/\.git$||' | sort)"
 echo "${NESTED:-(none found)}"
 
 section "Folders by file count (two levels)"
