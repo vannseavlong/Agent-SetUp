@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Example shop profile</title>
+<meta name="claude:search" content="Project profile of a code repository: tech stack, folder structure, architecture layers, traced read and write flows, conventions and best-practice gaps. Read it to learn where code goes. Also called an architecture overview or onboarding guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1614);--ink:light-dark(#10201d,#e8f0ec);--soft:light-dark(#50625e,#a5b8b2);--rule:light-dark(#d3dcd9,#2a3d39);--deep:light-dark(#00463c,#00352d);--pale:#e6f5c8;--hot:light-dark(#b8321f,#ff8a78)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05}h2{font-size:28px;margin-bottom:20px}h3{font-size:18px;margin-bottom:8px}
+p{margin:0;max-width:68ch}code{font:.88em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+header,section,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+header>*,section>*,footer>*{max-width:1240px;margin-inline:auto}
+header{background:var(--deep);color:#fff}header p{max-width:none;margin-top:16px}header p span{display:block;max-width:68ch}
+header .meta{font-size:14px;color:var(--pale)}
+section+section{border-top:1px solid var(--rule)}
+nav{display:flex;gap:24px;overflow-x:auto;padding:0 max(5vw,16px);border-bottom:1px solid var(--rule)}
+nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;line-height:48px}nav a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.flow{margin-top:32px}.flow ol{list-style:none;margin:0;padding:0;display:flex}
+.flow li{flex:1;position:relative;padding:28px 16px 0 0}
+.flow li::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--pale)}
+.flow li:last-child::before{right:auto;width:16px}
+.flow li::after{content:"";position:absolute;top:0;left:0;width:20px;height:20px;border-radius:50%;background:var(--deep);border:4px solid var(--pale)}
+.flow b,.flow code{display:block}.flow code{color:var(--pale);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:start;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--soft)}
+.layers{list-style:none;padding:0;margin-block:0 20px}
+.layers li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px;padding:16px;border:1px solid var(--rule)}
+.layers li+li{margin-top:28px;position:relative}.layers li+li::before{content:"↓";position:absolute;top:-28px;left:20px;line-height:28px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.cols ul{margin:0;padding-inline-start:20px}.cols li{margin-bottom:8px}
+.High{color:var(--hot);font-weight:600}
+footer{background:var(--deep);color:#fff;font-size:14px}
+@media(max-width:700px){
+.flow ol{display:block}.flow li{padding:0 0 18px 36px}.flow li::before{top:8px;bottom:-8px;left:8px;right:auto;width:4px;height:auto}.flow li:last-child::before{display:none}
+thead{display:none}tr{display:grid;padding-block:12px;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}
+td::before{content:attr(data-l);color:var(--soft);font-size:14px}td:empty{display:none}.layers li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+<!-- Replace ALL of this JSON with facts from the Markdown profile. Everything here is a made-up example.
+     Text in `backticks` is shown as code. Leave a list empty to hide its section. Write "<" as \u003c. -->
+<script type="application/json" id="profile">
+{
+  "name": "Example shop",
+  "summary": "An online shop for small sellers. Customers order in a web app, and one API handles stock and payment.",
+  "updated": "2026-01-15",
+  "commit": "abc1234",
+  "source": "Docs/architecture/example-shop.md",
+  "flows": [
+    {"name": "Read: open a product", "steps": [["Product page", "app/product/page.tsx:12"], ["API client", "lib/api.ts:40"], ["Route", "src/routes/products.ts:18"], ["Database", "src/db/products.ts:9"]]},
+    {"name": "Write: place an order", "steps": [["Checkout form", "app/checkout/form.tsx:55"], ["Route", "src/routes/orders.ts:31"], ["Order service", "src/services/orders.ts:22"], ["Database", "src/db/orders.ts:47"]]}
+  ],
+  "stack": [["Framework", "Next.js 15.1", "Web app and routing", "`package.json`"], ["Database", "PostgreSQL 16", "Orders, stock, sellers", "`compose.yaml`"]],
+  "structure": [["`app/`", "Screens and layouts", "You add a page"], ["`src/services/`", "Business rules", "A rule is used by more than one route"]],
+  "style": "Layered monolith. Imports only go downward.",
+  "layers": [["Routes", "Parse and validate input. No business rules."], ["Services", "Business rules and transactions."], ["Data", "The only code that runs queries."]],
+  "conventions": [["Errors", "Throw `AppError` and let the middleware reply", "`src/services/orders.ts:60`"]],
+  "keep": ["Every schema change is a migration"],
+  "gaps": [["High", "Payment code has no tests", "A wrong charge could ship unnoticed", "Test the charge and refund paths", "M"]],
+  "traps": ["`stock` is cached for 60 seconds, so do not read it during checkout"],
+  "unknowns": ["Is the old `admin/` folder still in use? Ask the product owner"]
+}
+</script>
+<script>
+{
+const d = JSON.parse(document.getElementById('profile').textContent);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const txt = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+const has = a => Array.isArray(a) && a.length > 0;
+const table = (heads, rows) => `<table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r =>
+  `<tr>${r.map((c, i) => `<td data-l="${heads[i]}"><span${c === 'High' ? ' class="High"' : ''}>${txt(c)}</span></td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const list = (title, a) => has(a) ? `<div><h3>${title}</h3><ul>${a.map(x => `<li>${txt(x)}</li>`).join('')}</ul></div>` : '';
+const notes = list('Traps', d.traps) + list('Unknowns', d.unknowns);
+const parts = [
+  ['stack', 'Tech stack', has(d.stack) && table(['Area', 'Choice', 'Role here', 'Evidence'], d.stack)],
+  ['structure', 'Where code goes', has(d.structure) && table(['Folder', 'Holds', 'Add here when'], d.structure)],
+  ['architecture', 'Architecture', has(d.layers) && `<ol class="layers">${d.layers.map(l => `<li><h3>${txt(l[0])}</h3><p>${txt(l[1])}</p></li>`).join('')}</ol><p>${txt(d.style)}</p>`],
+  ['conventions', 'Conventions', has(d.conventions) && table(['Topic', 'What to do', 'Copy this'], d.conventions)],
+  ['practices', 'Best practices', (has(d.gaps) || has(d.keep)) && (has(d.gaps) ? table(['Risk', 'Gap', 'What could happen', 'Suggested fix', 'Size'], d.gaps) : '') + (has(d.keep) ? `<div class="cols" style="margin-top:28px">${list('Already in place', d.keep)}</div>` : '')],
+  ['notes', 'Before you change things', notes && `<div class="cols">${notes}</div>`]
+].filter(p => p[2]);
+document.getElementById('app').innerHTML =
+  `<header><h1>${esc(d.name)}</h1><p><span>${txt(d.summary)}</span></p>${(d.flows || []).map(f =>
+    `<div class="flow"><h3>${txt(f.name)}</h3><ol>${f.steps.map(s => `<li><b>${txt(s[0])}</b><code>${esc(s[1])}</code></li>`).join('')}</ol></div>`).join('')}
+    <p class="meta">Updated ${esc(d.updated)} at commit ${esc(d.commit)}</p></header>
+  <nav aria-label="Sections">${parts.map(p => `<a href="#${p[0]}">${p[1]}</a>`).join('')}</nav>
+  ${parts.map(p => `<section id="${p[0]}"><h2>${p[1]}</h2>${p[2]}</section>`).join('')}
+  <footer><p>Generated from <code>${esc(d.source)}</code>. Correct facts there, then rebuild this page.</p></footer>`;
+}
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 ---
 name: agent-setup
-description: Set up the Agent-SetUp workflow (task board, risk-tiered delivery pipeline, parallel-agent rules, project-manager and task-planner skills, docs sync) in a single repo or a multi-repo workspace. Use when the user wants agents to deliver tasks with clear stages, review gates and no overlap between parallel agents, or asks to "set up the agent workflow" in a project.
+description: Set up the Agent-SetUp workflow (task board, risk-tiered delivery pipeline, parallel-agent rules, project-manager, task-planner and project-learner skills, docs sync) in a single repo or a multi-repo workspace. Use when the user wants agents to deliver tasks with clear stages, review gates and no overlap between parallel agents, or asks to "set up the agent workflow" in a project.
 ---
 
 # Agent setup
@@ -18,7 +18,7 @@ Installs the workflow from this repo into a target project and tailors it to tha
 From this repo, first `./install.sh <target> --dry-run [options]` and read the summary line (layout, prefixes, main branch). Then run it for real with the same options: `--layout`, `--prefixes "<a,b>"`, `--owner "<name>"`, `--main-branch <b>`, `--readonly "<dir,...>"`, `--no-docs`, and `--git` (workspace only). The script never overwrites files; anything it skips must be merged by hand.
 
 ## 3. Tailor
-- `CLAUDE.md`: fill in the layout and commands tables from the real repos (package files, Makefile, CI config, READMEs). Do not invent commands; leave a `TODO` where you could not find one.
+- `CLAUDE.md`: fill in the layout and commands tables from the real repos (package files, Makefile, CI config, READMEs). Do not invent commands; leave a `TODO` where you could not find one. For a repo with existing code, follow the installed `project-learner` skill, which also writes its profile to `Docs/architecture/`.
 - `Tasks/PIPELINE.md` "Project signals": replace the placeholder with this project's always-T3 paths (deploy and infrastructure files, CI workflows, schema and migrations, auth, payments). Find them by looking at the repo.
 - `Docs/`: remove the folders the team does not need, and their rows in `Docs/README.md` and `AGENTS.md`.
 - Seed `Tasks/` with work already in flight: one file per existing branch or worktree, in the right stage folder, with its tier.
