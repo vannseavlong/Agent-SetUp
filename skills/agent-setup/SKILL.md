@@ -1,6 +1,6 @@
 ---
 name: agent-setup
-description: Set up the Agent-SetUp workflow (task board, risk-tiered delivery pipeline, parallel-agent rules, project-manager and task-planner skills, docs sync) in a workspace. Use when the user wants agents to deliver tasks with clear stages, review gates and no overlap between parallel agents, or asks to "set up the agent workflow" in a project.
+description: Set up the Agent-SetUp workflow (task board, risk-tiered delivery pipeline, parallel-agent rules, project-manager, task-planner and project-learner skills, docs sync) in a workspace. Use when the user wants agents to deliver tasks with clear stages, review gates and no overlap between parallel agents, or asks to "set up the agent workflow" in a project.
 ---
 
 # Agent setup
@@ -16,7 +16,7 @@ Installs the workflow from this repo into a target workspace and tailors it to t
 Run from this repo: `./install.sh <target> --name <ws> --prefixes "<A,B,C>" --owner "<name>" [--backend-dir <dir>] [--no-docs] [--no-backend-rules] [--git]`. Use `--dry-run` first on a non-empty folder. The script never overwrites files.
 
 ## 3. Tailor
-- `CLAUDE.md`: write the real layout and commands of each repo (do not invent them; read the repos).
+- `CLAUDE.md`: write the real layout and commands of each repo (do not invent them; read the repos). For a repo with existing code, follow the installed `project-learner` skill, which also writes its profile to `Docs/architecture/`.
 - `.gitignore`: list every sub-repo and existing worktree folder.
 - `Tasks/PIPELINE.md` "Project signals": add this project's always-T3 paths (deploy files, schema, payment code). Find them by looking at the repo.
 - Seed `Tasks/` with the work already in flight: one file per existing branch or worktree, in the right stage folder, with its tier.

@@ -22,6 +22,7 @@ Made by [VANN Seavlong](https://github.com/vannseavlong) ([@vannseavlong](https:
 | **Auto tier picker** | The agent rates each task T0–T3 from risk signals. It never asks you | `Tasks/PIPELINE.md` |
 | **Delivery gates** | 11 checks (scope, lint, tests, run it, review, security, docs, PR message, human review, release, changelog). Each tier runs only what it needs | `Tasks/PIPELINE.md` |
 | **Parallel-agent rules** | Claim a task, stay in your worktree, message other tasks through an inbox | `Tasks/README.md`, `Tasks/_inbox/` |
+| **Project-learner skill** | Studies a repo and writes a cited profile (structure, stack, architecture, conventions, best-practice gaps) as Markdown and an artifact page | `.claude/skills/project-learner` |
 | **Planner skill** | Turns a design and requirements into a plan and scoped task files | `.claude/skills/task-planner` |
 | **Project-manager skill** | Starts, tiers, gates and closes a task | `.claude/skills/project-manager` |
 | **One changelog** | A single root `CHANGELOG.md`, tagged by project, never one per repo | `CHANGELOG.md` |
@@ -115,6 +116,7 @@ The skill inspects the workspace, runs the installer with the right options, fil
 
 **4. Work**
 
+> Learn the `web` repo with the project-learner skill.
 > Plan "customer referral screen" with the task-planner skill.
 > Pick up `Web-referral-list` and deliver it.
 
